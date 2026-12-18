@@ -1,4 +1,5 @@
 # Publishes to PyPI when a version tag (v*) is pushed, using PyPI trusted publishing (no token).
+# The live tests against the real Olostep API must pass first.
 # One-time setup on pypi.org -> Your account -> Publishing -> Add a pending publisher:
 #   PyPI project name: olostep-haystack | Owner: olostep-api | Repository: olostep-haystack
 #   Workflow: publish.yml | Environment: pypi
@@ -9,7 +10,13 @@ on:
     tags: ["v*"]
 
 jobs:
+  live-tests:
+    uses: ./.github/workflows/live.yml
+    secrets:
+      OLOSTEP_API_KEY: ${{ secrets.OLOSTEP_API_KEY }}
+
   publish:
+    needs: live-tests
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

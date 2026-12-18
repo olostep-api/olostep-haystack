@@ -40,6 +40,9 @@ packages = ["src/haystack_integrations"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+# Live tests call the real Olostep API and are skipped by default; run them with `pytest -m live`.
+addopts = "-m 'not live'"
+markers = ["live: calls the real Olostep API (needs OLOSTEP_API_KEY)"]
 
 [tool.ruff]
 line-length = 120
